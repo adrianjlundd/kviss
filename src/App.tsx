@@ -554,7 +554,7 @@ export default function App() {
           )}
           {english ? (
             <Suspense fallback={<p>Loading flashcards…</p>}>
-              <EnglishFlashcards />
+              <EnglishFlashcards mode={arg === "choice" || arg === "match" ? arg : "cards"} />
             </Suspense>
           ) : page === "emner" ? (
             library()

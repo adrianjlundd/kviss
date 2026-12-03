@@ -4,6 +4,7 @@ import { deck, englishById } from "./englishDeck";
 import { topics, shuffle } from "./model";
 import { Counter } from "./ui";
 import "./english.css";
+import {EnglishPractice, type StudyMode} from "./EnglishPractice";
 
 const directions = {
   meaning: "Term → Explanation",
@@ -59,7 +60,7 @@ function restore(): State {
     random: false,
   };
 }
-export default function EnglishFlashcards() {
+export default function EnglishFlashcards({mode}:{mode:StudyMode}) {
   const [state, set] = useState(restore),
     [settings, configure] = useState(false),
     [error, failed] = useState(false);
@@ -143,8 +144,11 @@ export default function EnglishFlashcards() {
         <Layers3 size={16} /> TDT4136 · AUTUMN 2026
       </p>
       <h1>English Flashcards</h1>
+      <nav className="en-modes" aria-label="Study mode">
+        {([["cards","Flashcards"],["choice","Multiple choice"],["match","Match pairs"]] as const).map(([id,label])=><a key={id} href={"#/english-flashcards"+(id==="cards"?"":"/"+id)} aria-current={mode===id?"page":undefined}>{label}</a>)}
+      </nav>
       {error && <p role="alert">This browser could not save your progress.</p>}
-      {working ? (
+      {mode!=="cards" ? <EnglishPractice key={mode} mode={mode} initialTopic={run?.topic??topic} initialDirection={run?.direction??direction} onMiss={(id,dir)=>set(s=>({...s,marks:{...s.marks,[dir]:{...s.marks[dir],[id]:"review"}}}))}/> : working ? (
         <>
           <p className="lede">
             {topicName(run.topic)} · {directions[run.direction]}
