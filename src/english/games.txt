@@ -1,0 +1,35 @@
+game-tree|A rooted structure in which nodes represent positions and edges represent legal moves. A path from the root describes one possible play history.
+utility|A number assigned to an outcome to express how desirable it is to a player. Winning, drawing and losing might be worth 1, 0 and −1.
+max-min|One player chooses the largest continuation value and the opponent chooses the smallest. Both compare values measured from the first player’s perspective.
+terminal|A rule checks whether the game has actually ended and its outcome can be scored under the rules.
+perfect-info|Whenever a player acts, they know the complete relevant history and current position. Earlier dice rolls can be random and still fully visible.
+imperfect-info|At a decision point a player cannot distinguish some possible histories. Their choice must depend only on information available to them.
+zero-sum|At every outcome the payoffs of all players add up to zero. In a two-player game, gaining two points means the opponent loses two.
+minimax|In a finite, deterministic, fully observed two-player game with opposed interests, back up leaf scores by taking the largest on your turn and the smallest on your opponent’s.
+max-n|Keep one payoff component per player. At each decision, pass up the entire child vector whose component for the active player is greatest.
+alpha|The best lower bound already available to a maximizing ancestor along the current search path.
+beta|The best upper bound already available to a minimizing ancestor along the current search path.
+alpha-beta|Skip remaining siblings when the lower bound on the current path reaches or exceeds the upper bound. This preserves the value returned by full adversarial search.
+move-order|Trying promising actions first tightens the bounds earlier and can substantially reduce the number of visited nodes without changing the root value.
+cutoff|A search rule ends analysis at a chosen limit, such as depth four, even when the position still has legal moves.
+evaluation|A scoring rule estimates the eventual payoff of a nonterminal position from features such as material and mobility.
+horizon|An apparent gain results from postponing its unfavorable consequence just beyond the depth at which search stops.
+quiescence|Continue examining forcing tactical moves beyond the usual depth limit until the position is stable enough for a static estimate.
+forward-pruning|Discard apparently weak moves on heuristic grounds before proving that they cannot affect the result. This can discard the best move.
+lookup|Store previous position results or precomputed endgame outcomes for reuse. Search entries may require a depth and an exact, lower-bound or upper-bound flag.
+chance|At this type of node the successor is drawn from a specified probability distribution over outcomes.
+expected-utility|Multiply each possible outcome’s payoff by its probability, then sum the products. Equally likely payoffs of −2 and 6 give 2.
+expectimax|Use the largest continuation value for the decision maker’s own moves and a probability-weighted average for random outcomes or a modeled random opponent.
+expectiminimax|Back up a tree with three kinds of node: the maximizing player, the minimizing opponent and probability-weighted random outcomes.
+affine|Replacing every payoff u by a·u+b with the same a greater than zero preserves preference rankings between lotteries.
+mcts|Grow a partial tree by repeated descents, adding positions, sampling outcomes and updating the visited path. A common final rule chooses the most visited root child.
+selection|Descend through the existing part of a sampled game tree using a tree policy until reaching a position where the iteration can add a child or finish.
+expansion|Add a previously unrepresented child for an untried legal move at the chosen position.
+rollout|Estimate the outcome from a leaf by playing moves according to a default policy until reaching an outcome or a specified stopping point.
+backpropagation|Carry a sampled result up the visited tree path, updating counts and accumulated outcomes consistently with the chosen player perspective.
+uct|Rank visited children by empirical mean plus c·√(ln N/n), where N and n are parent and child visit counts. Handle unvisited children separately.
+exploitation|Favor a move because its returns so far are high. A move winning eight of ten trials looks better on this criterion than one winning six of ten.
+exploration|Sample an uncertain move to learn more about its value even when its current estimate is below that of a familiar alternative.
+policy-network|This learned component outputs prior probabilities for legal moves and helps guide where the search tries actions first.
+value-network|This learned component estimates the eventual game outcome from a position without playing out the remainder.
+regret|Compare accumulated payoff with what the best single fixed action would have earned against the same sequence of opposing plays.

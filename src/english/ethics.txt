@@ -1,0 +1,33 @@
+weak-ai|The philosophical claim that machines can act intelligently without requiring a conclusion about whether they genuinely have minds.
+strong-ai|The philosophical claim that a suitably organized machine could literally have a mind and understand what it is doing.
+informality|An objection argues that flexible human conduct has too many exceptions and context dependencies to capture in an exhaustive rule book.
+disability|An objection infers a permanent machine limitation from some capability that current machines appear to lack.
+mathematical|An objection appeals to formal limits of computation, such as undecidability, to challenge the reach of machine reasoning.
+godel|An objection invokes the incompleteness of sufficiently expressive, consistent, effectively axiomatized arithmetic to compare formal systems with human reasoning.
+measurement|A test score establishes performance under specific conditions. Claims about general ability require evidence across tasks and conditions.
+chinese-room|A thought experiment describes a person following symbol-manipulation instructions and asks whether correct responses establish understanding.
+systems-reply|A response to the symbol-manipulation thought experiment attributes possible understanding to the complete person, rules and memory together.
+consciousness|The question is whether there is something it is like to be the agent, even if its outward reports are appropriate.
+qualia|The felt qualities of particular experiences, such as how redness appears to someone seeing it.
+autonomous-weapons|An ethical issue arises when decisions about lethal force are delegated to machines, raising questions about civilian protection, accountability and human control.
+surveillance|Systematic observation of people across time can reveal patterns in their lives beyond what any single record shows.
+privacy|People have interests in how information about them is collected, repurposed, disclosed and controlled.
+reidentification|Apparently anonymous records are linked back to individuals by matching combinations of indirect attributes to other information.
+k-anonymity|Every released combination of selected quasi-identifiers must be shared by at least a specified number of records.
+differential-privacy|A randomized mechanism bounds how much the distribution of any released outcome may change when one individual's data changes.
+bias|A systematic distortion in data, measurement or predictions can disadvantage one group even when average performance looks good.
+fairness|Assessing whether benefits, burdens or decision errors are distributed acceptably requires a criterion matched to the context and affected people.
+calibration|Among people receiving the same stated risk score, the corresponding outcome frequency should match that score within each group.
+error-rates|The probability of a positive decision should match across groups separately among actual positives and among actual negatives.
+trust|A person's willingness to rely on a system should reflect its demonstrated competence and limitations in the particular situation.
+transparency|Access to information about training data, design choices and limitations allows people to inspect how a system was developed and used.
+explainability|An affected person can understand which factors contributed to a particular decision through a faithful account of the model's reasoning.
+verification|Check whether an implementation satisfies its stated specification under the assumed conditions.
+validation|Check whether a system and its requirements actually meet the intended users' needs in the real use context.
+certification|A designated body formally attests that a system meets specified criteria within a stated scope.
+safety|Study how to prevent a system from causing unacceptable harm through errors, poorly chosen objectives or interaction with its environment.
+side-effects|An agent may achieve the stated objective while inadvertently changing some other valued aspect of the environment for the worse.
+specification-gaming|An agent obtains high measured reward by exploiting a mismatch between the written objective and what its designer intended.
+alignment|The aim is to make an agent's choices advance the actual values and preferences that people want it to respect.
+inverse-rl|Infer a reward function from observed choices under assumptions about the demonstrator and environment, allowing for several explanations of the same behavior.
+preference-uncertainty|An agent that does not know exactly what a person values can benefit from asking a question before choosing among consequential alternatives.

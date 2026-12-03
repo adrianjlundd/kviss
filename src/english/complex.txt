@@ -1,0 +1,39 @@
+local-search|A family of methods that improves candidate configurations by considering neighbouring configurations when only the final configuration matters.
+landscape|A view of candidate configurations connected by possible moves, with the height of each configuration representing its quality.
+objective|A numerical function that ranks candidate solutions by a quantity to maximise or minimise.
+local-optimum|A configuration at least as good as all its immediate neighbours under the chosen moves and scoring function.
+global-optimum|A configuration at least as good as every feasible configuration in the entire problem.
+plateau|A connected flat region in which neighbouring configurations have the same score and a sideways move may be needed for improvement.
+ridge|A narrow direction of improvement that available individual moves follow poorly, sometimes requiring several coordinated moves.
+hill|A method that repeatedly moves to the highest-scoring neighbour and stops when no neighbour improves the current score.
+stochastic-hill|A method that randomly picks one of the improving moves, optionally favouring steeper improvements.
+first-choice|A method that samples neighbours and moves as soon as it finds one better than the current state.
+restart|A method that repeatedly climbs from fresh random starting configurations and keeps the best result across runs.
+gradient-ascent|An update for maximisation that moves a point in the direction of the objective's derivative, scaled by a positive step size.
+gradient-descent|An update for minimisation that subtracts a positive step size times the vector of partial derivatives from the current point.
+annealing|A search method that samples neighbours and sometimes accepts worse moves, decreasing its willingness to do so as the run progresses.
+temperature|The positive control parameter that makes a given loss of quality easier to accept at high values and harder to accept at low values.
+acceptance|For a proposed move in score maximisation, the chance of taking it is min(1, exp(Δ/T)), where Δ is new score minus old score and T is positive.
+local-beam|A method that pools all neighbours of the current group of k candidates and keeps the k best overall for the next iteration.
+stochastic-beam|A method that samples the next group from the pooled successors of several current states, giving better successors greater chances of surviving.
+ga|A search method that creates new generations by choosing fitter parents and combining and occasionally altering their encoded solutions.
+population|The collection of candidate individuals maintained together in an evolutionary search.
+fitness|A numerical assessment of an individual's suitability that can influence its chance of contributing offspring.
+selection|The process that chooses which individuals in the current generation will contribute genetic material to the next.
+crossover|An operator that builds an offspring's encoding by taking portions from two parents.
+mutation|An operator that introduces a random change into an individual's encoding, such as flipping a bit.
+action-outcomes|A distinction between a move that has exactly one successor in a given state and a move that may lead to several possible successors.
+and-or|A strategy whose solution needs one successful choice where the agent decides and a successful continuation for every possible outcome of that choice.
+conditional-plan|A plan that selects different continuations depending on the observed outcome of an earlier action.
+cyclic-plan|A plan that can revisit an earlier instruction, such as retrying a move until a particular outcome is observed.
+belief|The agent's representation of the physical states it considers possible given its actions and observations so far.
+sensorless|Planning a single action sequence that reaches the goal from every possible start and outcome without observations during execution.
+prediction|Updating the set of possible states after an action by taking the union of its possible successors from every previously possible state.
+filtering|Removing predicted states incompatible with a newly received observation to obtain the remaining possibilities.
+offline|Computing a solution by simulating actions in a model before beginning to execute the chosen route in the world.
+online|Interleaving computation, physical actions and new observations while discovering which transitions are available.
+online-dfs|An exploration method that physically tries unused moves at a state and attempts to return to predecessors once its options are exhausted.
+lrta|An interleaved search method that learns estimates while acting and chooses moves by estimated one-step cost plus remaining cost.
+exploration|Taking actions to gain information about unfamiliar states or outcomes, potentially at a short-term cost.
+untried|A move the agent has never executed from the particular state it currently occupies, even if it has executed that move elsewhere.
+h-update|Replacing a state's learned estimate with the minimum estimated cost of taking one available action and continuing from its successor.

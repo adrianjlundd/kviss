@@ -1,0 +1,2 @@
+contextual|A word occurrence receives a vector computed from its surrounding words, allowing different senses of the same spelling to receive different vectors.
+pretraining|A model first learns reusable parameters on a broad learning objective and later adapts them to a specific task.

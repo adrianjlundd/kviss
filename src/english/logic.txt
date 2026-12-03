@@ -1,0 +1,38 @@
+knowledge-base|A collection of formal sentences representing facts and rules from which an agent can derive further conclusions.
+tell|Insert a newly accepted sentence into the agent’s stored collection of facts and rules.
+ask|Query whether a conclusion can be derived from the agent’s stored facts and rules.
+syntax|The rules governing which arrangements of symbols count as well-formed expressions, independently of their truth.
+semantics|The interpretation rules that determine what expressions mean and under which circumstances they are true.
+atom|An indivisible propositional symbol whose truth value comes directly from an assignment.
+connective|An operator that forms a new statement from one or more statements and determines its truth from theirs.
+precedence|A convention specifies how tightly operators bind when parentheses are omitted. For instance, ¬P ∧ Q groups as (¬P) ∧ Q.
+model|In propositional logic this assigns truth values to the symbols. It represents a possible world satisfying a theory when all its sentences are true there.
+satisfaction|The relationship expressed by m ⊨ φ: the individual interpretation m makes φ true.
+entailment|Every interpretation making all the premises true also makes the conclusion true.
+equivalence|Two formulas have exactly the same truth value under every assignment, so each follows from the other.
+validity|A sentence is true under every interpretation, independently of which premises have been adopted.
+satisfiability|At least one interpretation makes the given formula true. A single successful assignment establishes this property.
+contradiction|A formula is false under every interpretation. For example, P and its negation cannot both be true.
+countermodel|An interpretation makes every premise true and the proposed conclusion false, thereby disproving the claimed logical consequence.
+soundness|Whenever a procedure derives a conclusion, that conclusion really follows semantically from the premises.
+completeness|Whenever a conclusion follows semantically from the premises in the specified language fragment, the procedure can derive it.
+truth-table|List all combinations of truth values for the symbols and compute the expression’s value on each row.
+model-checking|Examine interpretations of the symbols and verify the query in every interpretation that satisfies all premises.
+modus-ponens|From an established antecedent and an implication with that antecedent, infer the consequent.
+and-elimination|From a conjunction, infer either one of its components. From A ∧ B, for instance, infer B.
+de-morgan|Pushing negation through a conjunction replaces it with a disjunction of negations, and pushing it through a disjunction does the converse.
+literal|A single propositional symbol or its negation; examples include P and ¬Q.
+clause|A disjunction of zero or more positive or negated atoms, interpreted as true when at least one is true.
+horn|A disjunction of literals containing at most one positive occurrence, including the case where all its literals are negative.
+definite|A disjunction of literals with exactly one positive literal. It can be written as a rule with a single positive head.
+cnf|Rewrite a formula as an AND of ORs of literals by removing implications, pushing negations inward and distributing disjunction over conjunction.
+resolution|From A ∨ B and ¬B ∨ C, remove the single complementary pair on B and combine the remaining literals into A ∨ C.
+refutation|Add the negated goal to the premises and derive a contradiction, showing that the original premises force the goal.
+empty-clause|This disjunction contains no literals and is false under every assignment. Deriving it establishes an inconsistency.
+forward|Start from known facts, fire rules with fully supported premises, and add their heads until the goal appears or no new fact can be added.
+backward|Start from the desired conclusion, find rules that could produce it, and recursively establish their premises.
+sat|The Boolean decision problem asking whether some assignment makes an input formula true.
+dpll|A complete backtracking decision algorithm for Boolean clauses that uses forced assignments, can exploit single-polarity symbols and branches on remaining symbols.
+pure-symbol|In the unresolved part of a Boolean clause set, a variable appears with only one sign, allowing that sign to be made true safely.
+unit-propagation|Whenever all but one of a clause’s literals are false, force its remaining literal to true and repeat until no further such assignments follow or a conflict appears.
+walksat|Begin with a full assignment, choose a violated clause and flip one of its symbols using either noise or a greedy score. A failed run does not prove inconsistency.

@@ -1,0 +1,43 @@
+domain|The nonempty collection of individuals over which first-order variables and quantifiers range in an interpretation.
+object|An element of the universe described by an interpretation. It can exist there even when the language gives it no name.
+constant|A symbol that denotes one particular individual in each interpretation, independently of the current assignment to variables.
+variable|A placeholder for an individual whose value is supplied by an assignment or varied by a surrounding quantifier.
+function|A symbol interpreted as a total mapping from each tuple of argument individuals to exactly one resulting individual.
+predicate|A symbol applied to argument terms to assert a property or relationship. Its interpretation determines which tuples make the assertion true.
+relation|The set of ordered tuples that makes a particular predicate true in an interpretation.
+term|An expression denoting an individual, built from variables, constants and applications of function symbols.
+atomic-formula|A predicate applied to terms, or an equality between terms, with no enclosing logical connective or quantifier.
+equality|Two terms denote the very same individual in the chosen interpretation, even if the terms look different.
+free-variable|An occurrence receives its value from an external assignment because no matching quantifier governs it there.
+bound-variable|An occurrence falls within the scope of a quantifier introducing that variable and receives its value under that quantifier.
+universal|A claim must hold for every possible value of the quantified variable in the interpretation’s universe.
+existential|At least one individual in the interpretation’s universe must make the quantified condition true.
+quantifier-order|The position of a witness requirement relative to a universal requirement determines whether different individuals may have different witnesses.
+quantifier-negation|Moving a negation inward through “every” produces “at least one … not,” and moving it through “there exists” gives “for every … not.”
+standard-semantics|In ordinary first-order interpretations, distinct names may coincide, unnamed individuals may exist and unasserted facts may be either true or false.
+database-semantics|A finite relational description is read using distinct names, a universe exhausted by the named individuals and complete extensions for its stored predicates.
+unique-names|Different individual constants are required to denote different individuals.
+domain-closure|Every individual in the modeled universe must be denoted by one of the available names in the finite relational database.
+closed-world|A positive ground fact that cannot be established from the database is taken to be false.
+knowledge-engineering|Choose the queries and vocabulary, encode general rules and particular facts, and test both intended and unintended consequences.
+substitution|Consistently replace the relevant variable occurrences by specified terms, avoiding accidental capture under quantifiers.
+ground-term|An expression denoting an individual that contains no variables at any depth.
+universal-instantiation|From a claim about every individual, derive the result of replacing its quantified variable consistently by one admissible term.
+existential-instantiation|Introduce a fresh witness for a statement asserting that some individual satisfies a condition, respecting any outer dependencies.
+propositionalization|Generate suitable variable-free instances of first-order sentences and treat ground atoms as separate Boolean symbols.
+unification|Find bindings that make two symbolic expressions syntactically identical, respecting all repeated occurrences of a variable.
+mgu|A solution that makes two expressions identical while leaving as many variables unrestricted as possible: every other solution is a further specialization.
+occurs-check|Before binding a variable to a term, reject the binding if that variable already occurs inside the proposed term and would make it cyclic.
+standardize-apart|Give variables from separately quantified clauses distinct fresh names before combining them, preventing unintended sharing.
+skolem-constant|A fresh name represents an existential witness when that witness need not depend on an enclosing universally quantified variable.
+skolem-function|A fresh mapping gives an existential witness as a function of the enclosing universally quantified variables on which it may depend.
+fol-cnf|Eliminate implications, move negation inward, rename variables, replace existential witnesses, drop implicit universal quantifiers and form a conjunction of clauses.
+gmp|Match all premises of a definite rule to available facts with a single consistent set of variable bindings, and apply those bindings to its conclusion.
+fol-forward|Work from existing facts, match the premises of first-order rules and add conclusions using the same bindings as the matches.
+fol-backward|Match a query to a fresh rule head, turn its body into subgoals, and pass bindings obtained from solved subgoals to the remaining ones.
+fol-resolution|Rename independent variables, match a complementary pair of literals in two clauses, remove the pair and apply the bindings to all surviving literals.
+unit-preference|Favor resolution steps using a one-literal parent, which can shorten the other parent. Treating this as a preference still allows other steps.
+set-of-support|Require each resolution step to use a parent in a designated subset, and add its result to that subset. The clauses outside the subset should be jointly satisfiable.
+subsumption|One clause can replace a weaker one when some substitution on the former makes its literals a subset of the latter’s literals.
+equality-axioms|Rules for reflexivity, symmetry, transitivity and replacement inside predicates and functions allow a prover to reason about identical individuals.
+semidecision|All positive instances eventually yield a proof under fair complete search, while a negative instance may leave the procedure running indefinitely.

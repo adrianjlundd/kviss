@@ -1,0 +1,31 @@
+ontology|A shared specification of the kinds of things that exist in a domain, their relationships, and the rules governing them.
+upper-ontology|A set of very general concepts, such as objects, time and processes, that can be reused across many domains.
+category|A collection of objects treated as a kind, such as the collection of all bicycles.
+instance|One particular object of a given kind, such as the individual bicycle with frame number 103.
+membership|The relation linking an individual object to a class it belongs to.
+subset|A relation between collections requiring every member of the first to belong to the second.
+inheritance|An individual acquires a property because a universal rule applies to its class or to a more general class.
+taxonomy|A hierarchy that organizes kinds of things by more general and more specific kinds.
+disjoint|Two classes are constrained to have no individual in common.
+exhaustive|The proposed child classes jointly cover every member of the parent class. Overlap is allowed.
+partition|Every object in the parent class belongs to exactly one of the proposed child classes.
+part-of|The transitive relation connecting a component to its larger whole, such as a pedal to its bicycle.
+composition|A machine is modeled as a whole assembled from particular components with relationships specifying their arrangement.
+measurement|An object's attribute is assigned a physical quantity, for example a desk length equal to two metres.
+unit|A reference scale that determines how a number represents a quantity, such as centimetres for length.
+event|A particular occurrence in time that may cause properties of the world to change.
+fluent|A property, such as a door being locked, whose truth may vary over time.
+event-calculus|A logical formalism that determines which properties hold over time by reasoning about occurrences, their effects and inertia.
+happens|The predicate recording that a particular occurrence takes place at a specified time.
+initiates|The relation stating that an occurrence causes a time-varying property to begin holding.
+terminates|The relation stating that an occurrence brings a previously holding time-varying property to an end.
+persistence|Once a fluent becomes true, it continues to hold until an intervening event terminates it, under the usual event calculus assumptions.
+time-point|A single position on a time axis, as opposed to a span with a duration.
+interval|Temporal comparisons of spans based on their endpoints, such as one meeting another or lying strictly before it.
+identity|The same individual may retain its identifier while properties such as colour take different values at different times.
+semantic-network|A graph in which labeled links connect objects or concepts and indicate how they are related.
+reification|A particular relationship or occurrence is treated as an object so that further facts about it can be stated.
+description-logic|A restricted formal language of classes and roles that supports decidable reasoning about individuals and class definitions.
+subsumption|One concept is more general than another precisely when every possible member of the latter must belong to the former.
+classification|The reasoning task of placing a concept in a hierarchy or determining which defined types an individual must belong to.
+consistency|There exists at least one interpretation satisfying every axiom and assertion in the knowledge base simultaneously.

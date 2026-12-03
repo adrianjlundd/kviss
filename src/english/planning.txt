@@ -1,0 +1,34 @@
+classical|Find a fixed sequence of actions from a known start in a discrete, fully observable, deterministic world with no unmodeled changes.
+pddl|A standard declarative language separating domain actions and predicates from the objects, initial facts and goals of a particular planning problem.
+state|A world configuration encoded as the set of true ground atoms, with unlisted atoms treated as false under the closed-world assumption.
+ground-action|An action instance in which concrete objects have replaced every parameter, whether or not it can be executed now.
+schema|A reusable, parameterized description of an operation, its applicability conditions and its effects.
+precondition|A fact or condition required to hold before an action can be executed.
+add-list|The positive effects of a STRIPS action, which are unioned with the retained facts to form the successor.
+delete-list|The effects specifying which previously true facts to remove when a STRIPS action is executed.
+applicable|A fully instantiated action is available for execution exactly when its required conditions hold in the current world.
+result|The successor produced by removing an executable action's negative effects from the current facts and adding its positive effects.
+goal-state|Any complete world configuration in which the requested objective holds, even if other facts vary.
+goal-test|Check whether a candidate world satisfies the target description, for example by checking inclusion of every required positive fact.
+air-cargo|A transport benchmark in which packages are loaded onto aircraft, flown between airports and unloaded at their destinations.
+progression|Search starts with the actual initial facts, applying executable actions to generate successor worlds until the target holds.
+regression|Working backward through a relevant action, replace the objectives it achieves with the conditions it requires and retain outstanding objectives.
+relevance|To contribute as the final step toward a positive STRIPS goal, an action must achieve at least one required fact without destroying another.
+subgoal-conflict|Achieving one desired condition can undo a different desired condition or interfere with the steps needed to achieve it.
+ignore-preconditions|A relaxed problem permits each grounded action regardless of the facts normally required to execute it.
+ignore-deletes|A relaxed positive STRIPS problem keeps every fact ever established, even when an action would normally make it false.
+admissible|An estimate never exceeds the true minimum remaining cost. An optimal relaxation can supply such an estimate when every original plan remains possible at the same cost.
+hierarchical|Search chooses ways to break abstract tasks into increasingly specific operations until an executable sequence achieves the objective.
+hla|An abstract operation with one or more possible ways to carry it out using more detailed operations.
+refinement|One step replaces an abstract operation with a permitted sequence of subtasks or executable operations.
+implementation|A sequence of elementary operations obtainable from a particular abstract task by repeatedly expanding its subtasks.
+primitive|A plan now contains exclusively operations that the domain allows an agent to execute directly.
+sensorless|Find one fixed course of action that succeeds from all allowed starting worlds and outcomes without using observations.
+contingent|Construct a plan ahead of execution with distinct branches for different observations the agent might receive.
+online|An agent interleaves deciding what to do, executing choices and incorporating new observations before deciding further.
+percept-schema|A rule specifies under which circumstances a particular property of the world can be observed by an agent.
+action-monitoring|Immediately before executing the next step, check whether its required conditions still hold.
+plan-monitoring|Check whether the entire remaining sequence is still executable and achieves the objective from the current situation.
+goal-monitoring|Check whether the intended objective is still worthwhile after priorities or circumstances have changed.
+replanning|After discovering a problem during execution, find or repair a course of action starting from the updated situation.
+decomposition|Divide a complex task into smaller tasks while preserving dependencies such as required ordering and shared resources.

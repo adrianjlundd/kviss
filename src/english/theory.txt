@@ -1,0 +1,29 @@
+normal-form|Specify all players, their available strategies and each player’s payoff at every combination of strategies.
+profile|An ordered list containing exactly one chosen strategy for each player.
+payoff-matrix|A rectangular display uses rows and columns for two players’ actions. Each cell gives their rewards in a fixed player order.
+best-response|A choice that maximizes a player’s own expected payoff when everyone else’s strategies are held fixed. Several choices can tie.
+strictly-dominant|This option beats every alternative for the player against every combination of opponents’ strategies, with a strict gain every time.
+weakly-dominant|Compared with each alternative, this option is at least as good against every opposing choice and better against at least one.
+strictly-dominated|There is a particular alternative that gives the player a higher payoff against every possible choice of the other players.
+weakly-dominated|A particular alternative is never worse for the player and is better against at least one opposing choice. The original option can still tie for best in some cases.
+iterated-elimination|Remove an option beaten everywhere by another, examine the smaller game, and repeat. An option can become removable after an opponent loses a choice.
+pure|Use a deterministic complete plan: at each decision situation the prescribed action is fixed.
+mixed|Assign probabilities to the player’s deterministic plans and choose according to that distribution.
+nash|Given everybody else’s strategies, no individual can improve their own payoff by changing their strategy alone.
+indifference|To find an interior randomized equilibrium, choose one player’s probabilities so the other player’s actions in their support earn equal expected payoffs.
+maximin|Choose the strategy offering the highest guaranteed own payoff when the opponent can choose the least favorable response.
+minimax|Choose the strategy that places the lowest possible ceiling on the opponent’s payoff even if they respond optimally.
+coordination|Players benefit when their choices match or complement each other. Meeting at either of two locations can support different equilibria.
+prisoners-dilemma|In the one-shot version, each player gains individually by defecting whatever the other does, yet both would prefer mutual cooperation to mutual defection.
+social-welfare|A rule evaluates joint outcomes using the payoffs of all participants. Different aggregation rules can favor different distributions.
+pareto-improvement|A change of outcome makes at least one participant better off while leaving every other participant at least as well off.
+pareto-optimal|No feasible alternative can raise anyone’s payoff without lowering someone else’s payoff.
+utilitarian|Rank feasible outcomes by the sum of the individual payoffs on the chosen scales.
+egalitarian|Rank feasible outcomes by the payoff of the worst-off individual; select the outcome with the highest such minimum.
+repeated|The same stage interaction takes place multiple times, and players can condition their later choices on observed history.
+known-horizon|Everyone knows which round is last. With a unique one-shot equilibrium and additive payoffs, working back from that round selects the stage equilibrium throughout.
+unknown-horizon|Players face a chance of another round after each current round, so credible future rewards or punishments can influence present choices.
+backward-induction|Solve the final decision points first, then use their optimal continuation outcomes to work back through a finite perfect-information tree.
+discount|A multiplier gives a future payoff its present weight. A payoff r two rounds from now is worth δ²r today.
+grim-trigger|Cooperate at first and continue while nobody defects. After observing a deviation, defect in every remaining round.
+tit-for-tat|Start with cooperation, then copy the opponent’s action from the immediately preceding round.

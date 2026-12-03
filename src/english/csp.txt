@@ -1,0 +1,33 @@
+variable|One of the unknown quantities that must be given a value in a solution, such as the room chosen for an exam.
+domain|The set of values currently available to a particular unknown, such as the rooms it may occupy.
+constraint|A requirement specifying which combinations of values for a group of variables are permitted.
+scope|The set or ordered list of variables to which a particular requirement applies.
+tuple|One permitted combination of values, listed in the order of the variables in a requirement's scope.
+unary|A restriction involving exactly one variable, such as requiring a meeting to start after noon.
+binary|A restriction relating exactly two variables, such as requiring two meetings to start at different times.
+global|A single structured restriction that can apply to an arbitrary number of variables and may allow specialised propagation.
+alldifferent|A requirement that no two variables in the specified group take the same value.
+graph|A representation of a binary problem in which vertices stand for variables and edges link pairs subject to a shared restriction.
+partial|A choice of values for only some of the problem's variables, leaving at least one undecided.
+complete|A choice of exactly one value for every variable, whether or not those choices satisfy all requirements.
+consistent|A choice of values that violates none of the restrictions whose variables have already been assigned.
+count|The number of ways to give every variable a value before testing restrictions, obtained by multiplying their domain sizes.
+order-count|The number of leaves in a naive tree that branches on both the next variable and its value. With n variables of d values each and no pruning, it is n! times dⁿ.
+node-consistency|The property that every remaining value of each variable satisfies all restrictions that concern that variable alone.
+arc-consistency|The property that every remaining value at the tail of a directed pair has some compatible value at its head.
+path-consistency|The property that every permitted assignment to a pair can be extended to each third variable while respecting its restrictions with both members of the pair.
+k-consistency|The property that any consistent assignment to k−1 variables can be extended consistently to any chosen additional variable.
+support|A value in a neighbouring domain that can be paired with a particular candidate value without violating the shared restriction.
+arc|An ordered pair of variables indicating which domain must be checked for compatible values in the other.
+propagation|The repeated use of requirements and domain reductions to rule out additional values elsewhere in the problem.
+revise|An operation on an ordered pair that removes each value of the first variable for which the second has no compatible value.
+ac3|A queue-based algorithm that checks directed pairs and, after shrinking a domain, schedules incoming pairs from its other neighbours for rechecking.
+empty-domain|The failure condition in which a variable has no possible value left, proving that the current branch cannot yield a solution.
+backtracking|A depth-first procedure that assigns a variable, tries compatible values, and undoes choices when a branch cannot be completed.
+inference|Deriving necessary consequences of current choices and restrictions, such as deleting impossible values before making the next decision.
+fc|After assigning a variable, this method removes incompatible values from its unassigned immediate neighbours without recursively propagating those reductions.
+mac|A method that enforces arc consistency after each tentative assignment, allowing reductions to propagate beyond immediate neighbours.
+mrv|A variable-choice rule that picks the unassigned variable with the fewest currently legal values.
+degree|A variable-choice rule that favours the candidate involved in the most restrictions with other unassigned variables.
+lcv|A value-ordering rule that tries the choice that eliminates the fewest possibilities for neighbouring unassigned variables.
+min-conflicts|A repair method that starts with a complete assignment, selects a variable involved in a violation and chooses a value causing the fewest violations.

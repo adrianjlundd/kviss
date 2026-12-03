@@ -1,0 +1,39 @@
+thinking-humanly|An approach that models the mental steps people actually use, drawing on evidence such as their errors and response times.
+acting-humanly|An approach that judges a system by how closely its observable behaviour resembles a person's behaviour.
+thinking-rationally|An approach that formalises premises and uses valid rules of inference to derive conclusions.
+acting-rationally|An approach that builds systems to choose actions expected to achieve the best outcome under a given performance criterion.
+turing-test|An evaluation in which a human judge uses written conversation to distinguish a machine from a person.
+total-turing|An evaluation that adds perception and physical interaction with objects to a judge's conversational assessment of a machine.
+rationality|The property of choosing an action that maximises expected performance given the evidence and prior knowledge available at decision time.
+omniscience|The ability to know the actual outcome of every possible action in advance.
+bounded-rationality|Decision-making that takes limits on available time, memory and computation into account.
+autonomy|The degree to which a system's behaviour depends on its own experience rather than knowledge supplied in advance by its designer.
+percept|The sensory input received by an agent at a single point in time.
+percept-sequence|The complete time-ordered history of sensory inputs received by an agent so far.
+sensor|A component that measures some aspect of the environment and supplies the resulting information to an agent.
+actuator|A component that converts an agent's command into an effect on its environment, such as turning a wheel.
+agent-function|An abstract mapping from each possible history of sensory inputs to the action to take.
+agent-program|The executable instructions that compute an action from incoming observations and any stored internal state.
+architecture|The computing platform and interfaces through which an agent's software receives observations and issues commands.
+performance-measure|An external criterion for judging how well the outcomes of an agent's behaviour meet the intended objective.
+peas|A four-part description of how success is judged, where an agent operates, how it acts and how it perceives.
+observability|An environment property concerning whether current sensory input supplies all the state information relevant to choosing an action.
+determinism|An environment property concerning whether a given state and action determine a single successor or a probability distribution over successors.
+episodic|An environment distinction based on whether a decision affects only its current episode or also changes later decisions and outcomes.
+dynamics|An environment distinction based on whether the world or the agent's performance score can change while the agent deliberates.
+discreteness|An environment distinction based on whether states, actions, observations or times take distinct values or range over a continuum.
+knownness|An environment distinction based on whether the agent already knows the rules governing the outcomes of its actions.
+multi-agent|An environment distinction based on whether the choices of other goal-directed participants matter to the acting system's results.
+table-agent|A system that stores its observation history and looks up the prescribed action for that entire history.
+simple-reflex|A system that chooses an action by applying condition–action rules directly to the current observation.
+model-reflex|A system that first updates an internal description of the world using observations and past actions, then applies condition–action rules.
+goal-agent|A system that considers future states and chooses actions that can lead to a specified desired condition.
+utility-agent|A system that assigns numerical preferences to outcomes and can compare uncertain choices by their expected value.
+learning-agent|A system whose experience and feedback can improve the way it chooses future actions.
+critic|The component that evaluates the agent's behaviour against a performance standard and supplies feedback.
+learning-element|The component that uses experience and evaluation feedback to improve the mechanism that chooses actions.
+performance-element|The component responsible for selecting the agent's external actions from its observations and current knowledge.
+problem-generator|The component that proposes exploratory actions likely to produce informative experiences.
+atomic|A way of representing each state as a single indivisible unit whose internal properties are unavailable to the algorithm.
+factored|A way of representing a state as a collection of named variables, each with its own value.
+structured|A way of representing a world through objects, their properties and explicit relationships between them.

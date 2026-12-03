@@ -1,0 +1,62 @@
+corpus|A collection of language samples used as data for analysis, training or evaluation.
+token|One occurrence of a unit produced when a text is segmented, even if the same unit occurs elsewhere.
+vocabulary|The set of distinct types available to a text model, potentially including special symbols.
+stopwords|Common items such as articles or conjunctions that a task-specific text-processing pipeline may choose to discard.
+bow|A representation records which words occur in a text, often with their frequencies, while discarding their order.
+unigram|A model assigns a probability to each next item independently of the preceding items.
+bigram|A word model estimates the probability of the next word using only its immediate predecessor.
+trigram|A word model predicts the next word from its two immediate predecessors.
+chain-rule|A joint probability factors exactly into successive conditional probabilities given all preceding variables.
+markov|Given a specified recent history, earlier observations are assumed to provide no additional information about the next item.
+counts|To obtain this statistic, slide a fixed-width window across each sentence and tally every matching occurrence, including overlaps.
+mle|Choose the parameters that maximize the probability of the observed training sample. For a conditional word frequency, divide the joint occurrence count by the context count.
+boundaries|Special symbols mark the beginning and end of each sentence so a model can learn both initial words and when to stop.
+unk|When a test word is absent from a fixed lexicon, replace it with a special symbol trained on rare or held-out word types.
+unseen|Each word is known individually, yet their particular sequence has zero observations in the training data.
+laplace|Give every possible next item one extra count and increase the denominator by the number of possible outcomes.
+backoff|Use statistics from a shorter history when the longer history lacks support, redistributing probability mass appropriately.
+interpolation|Mix probabilities from several history lengths with nonnegative weights that sum to one, even when the longest history was observed.
+word-ngram|A sliding window is defined over consecutive whole-word tokens, so boundaries from tokenization determine the sequence units.
+char-ngram|A sliding window is defined over consecutive characters, allowing substrings to be shared across different words.
+skipgram|The context model counts patterns whose elements can be separated by a prescribed number of intervening words.
+wordnet|A hand-built lexical resource groups senses into synonym sets and links these sets with relations such as more general kinds.
+representation|A word can be encoded as an atomic symbol, a structured set of features or a vector of learned values.
+pos|Assign a grammatical category to each word occurrence in a sentence, taking the surrounding context into account.
+hmm|A probabilistic sequence model has an unobserved state at each step, first-order state transitions and observations generated from the current state.
+hidden-state|The unobserved variable at one step in a sequence model, such as the grammatical category underlying an observed word.
+transition|The probability of the next latent category given the previous latent category.
+emission|The probability of an observed word given its current latent category.
+viterbi|Keep the best path score ending in each state, multiply by transition and observation terms, and recover the best sequence using backpointers.
+generative|A tagger defines a joint distribution over words and tags, describing both how tags follow each other and how they produce observations.
+discriminative|A tagger predicts labels directly from observed features without having to assign probabilities to the production of the entire text.
+terminal|A symbol that appears in the generated string and is never expanded by a grammar rule.
+nonterminal|A grammar symbol standing for a syntactic category that can be expanded into other symbols.
+production|A permitted rewrite, such as replacing a noun phrase symbol with a determiner followed by a noun.
+cfg|Every rewrite has a single syntactic category on its left side and can be applied independently of neighboring symbols.
+pcfg|Grammar rules carry probabilities normalized over alternatives for the same left side. A tree's probability is the product for its rule occurrences.
+overgeneration|A proposed grammar accepts some strings that should be ruled out by the target language.
+undergeneration|A proposed grammar rejects some strings that should be licensed by the target language.
+parse-tree|A rooted hierarchy shows how rules expand the start symbol into exactly the observed words in order.
+ambiguity|At least two distinct grammatical trees can derive the same string under the given grammar.
+cnf|For nonempty strings, each rule expands one category into two categories or into a single lexical item.
+topdown|Begin analysis from the start symbol, expand its expected constituents and test whether their leaves match the input.
+bottomup|Begin analysis from observed words and combine recognized constituents until a start symbol covers the entire input.
+chart|Store reusable partial analyses indexed by their positions in the input so alternative derivations can share subresults.
+cyk|Fill a table in increasing span length, combining pairs of adjacent subspans using binary grammar rules to recognize the whole sentence.
+split|An interior boundary divides a parent span into two adjacent, nonempty child spans for applying a binary rule.
+best-tree|Among all analyses deriving the observed sentence, select the single one whose product of rule probabilities is greatest.
+inside|Add the probabilities of all complete derivations of the sentence, multiplying contributions from child constituents within each derivation.
+astar-parse|Prioritize partial analyses by accumulated negative log-probability plus a lower bound on the remaining cost.
+beam-parse|Keep only a fixed number of highest-scoring partial analyses at each stage, accepting the risk of losing the eventual winner.
+shift-reduce|One operation transfers the next input item to a stack, and another replaces a matching suffix of the stack with a parent category.
+asr|Convert an acoustic recording of spoken language into a sequence of written words.
+tts|Produce a spoken acoustic signal, including pronunciation and prosody, from written text.
+translation|Produce a natural text in another language that conveys the meaning of the source.
+ie|Convert particular facts in free text into structured records, such as an event's date and location.
+ir|Given an information need and a document collection, return or rank documents likely to be relevant.
+qa|Given a natural-language query, produce the requested fact or explanation directly from evidence or available knowledge.
+embedding|Learn a dense numeric vector for a word type so that patterns in the training contexts are reflected in vector geometry.
+seq2seq|An encoder processes an input series, and a decoder generates an output series that may have a different length.
+attention|Compute relevance weights for source positions and combine their representations differently for each current query.
+transformer|A neural architecture uses self-attention and position information to relate tokens across a sequence, with masking when future tokens must be hidden.
+language-model|Estimate a distribution over token sequences, for example by predicting each next token from its available history.

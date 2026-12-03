@@ -1,0 +1,63 @@
+formulation|The process of choosing what to represent and specifying a starting point, actions, transitions, a success condition and costs.
+initial|The world configuration from which the search begins, represented by the root of the search tree.
+action|A choice available to the agent in a particular state, such as crossing an adjacent bridge.
+transition|A specification of the successor produced when a particular action is taken in a particular state.
+goal-test|A predicate that checks whether a state satisfies the problem's success condition.
+step-cost|The numerical expense of a single transition from one state to a successor under a given action.
+path-cost|The total expense accumulated from the start along a particular route, usually the sum of its edge costs.
+solution|A sequence of legal actions that leads from the starting state to a state satisfying the goal.
+optimal-solution|A sequence of actions that reaches a goal with the smallest total cost among all feasible goal-reaching sequences.
+state-space|The collection of world configurations reachable from a start and the legal transitions between them.
+search-tree|A rooted representation of possible action sequences in which different branches may lead to the same world configuration.
+search-node|A record of one route to a world configuration, including information such as its predecessor, last action and accumulated cost.
+parent|A reference from a search record to the preceding record on its route, allowing the solution to be reconstructed backwards.
+frontier|The collection of generated candidates currently waiting to be selected for processing.
+reached|A record of states discovered so far, often paired with the best known route to each, including states still waiting for expansion.
+closed|A collection that records which states have already had their successors examined.
+generated|A candidate that has been constructed from a parent and a legal action, even if a duplicate check subsequently discards it.
+popped|The operation of choosing and removing the next candidate according to the ordering of the worklist.
+expanded|The act of applying the available actions to a selected node to examine its successors.
+returned-path|The route reconstructed from the selected goal's predecessor links, which can omit many states examined during search.
+duplicate|A newly encountered configuration that was already reached, possibly through a completely different branch.
+cycle|A nonempty sequence of transitions that returns to a state already on the same route.
+path-check|A test that rejects a successor when its state already occurs on the current chain of ancestors.
+tree-search|A strategy that treats different routes as separate branches without globally recording which states have already been reached.
+graph-search|A strategy that records previously encountered states so that routes meeting in the same state can be compared or discarded.
+completeness|The guarantee that an algorithm finds a solution whenever one exists under its stated assumptions.
+optimality|The guarantee that a returned solution has the lowest possible cost under the algorithm's assumptions.
+time|A measure of how computational work grows with problem size, often expressed using the number of nodes generated or expanded.
+space|A measure of the maximum amount of information that must be stored simultaneously during a search.
+branching|The number of immediate successors of a node, usually taken as a maximum when deriving worst-case tree sizes.
+depth|The number of edges on a shortest route in steps from the root to any goal.
+max-depth|The greatest number of edges on any path from the root in the search tree, which may be unbounded.
+fifo|A worklist rule that removes the entry that has been waiting the longest.
+lifo|A worklist rule that removes the most recently inserted entry before the older ones.
+priority|A data structure that selects the next entry according to a key, such as the smallest estimated total cost.
+tie|A secondary ordering rule used when two candidates have equal primary priority.
+bfs|A search strategy that explores one depth level at a time by appending children to the back of a queue.
+dfs|A search strategy that follows one branch as deeply as possible before returning to alternatives, using a stack or recursion.
+ucs|A search strategy that removes the node with the lowest cumulative path cost from the frontier.
+dls|A depth-first procedure that tests for a goal but does not expand successors beyond a specified number of edges from the root.
+cutoff|A distinction between stopping because the depth boundary was reached and reporting that the search space was exhausted without a solution.
+ids|A strategy that repeatedly searches from the root with depth limits 0, 1, 2 and so on until it finds a goal or exhausts the space.
+bidirectional|A strategy that searches forward from the start and backward from the goal, joining routes where the two searches meet.
+best-first|A family of strategies that chooses the next frontier node according to a specified evaluation score.
+greedy|A strategy that expands the frontier node with the smallest estimated remaining cost, ignoring the cost already paid.
+astar|A strategy that expands the frontier node with the smallest sum of cost already paid and estimated cost still needed.
+heuristic|A function that estimates the cost of a cheapest route from a state to a goal using information about the problem.
+evaluation|The score used to rank search nodes. Adding cost already paid to estimated remaining cost yields an estimate for the entire route.
+admissible|The property of an estimate that never exceeds the true cheapest remaining cost from any state to a goal.
+consistent|The property requiring each state's estimate to be no greater than an outgoing edge's cost plus the successor's estimate.
+reopen|Returning an already expanded state to the worklist after finding a cheaper path to it, so its successors can benefit from the improvement.
+dominance|A comparison in which one admissible estimate is at least as large as another in every state.
+relaxed|An estimate obtained by solving an easier problem optimally after removing restrictions while preserving the original feasible routes.
+effective-branching|The average-like fan-out of a uniform tree that would have the observed node count at the observed solution depth.
+pattern-db|A lookup table of exact solution distances in an abstract space that retains only selected features of the original problem.
+landmark|An estimate derived from precomputed distances involving fixed reference states and appropriate triangle inequalities.
+learned|An estimate of remaining cost produced by a model fitted to examples or experience, without an automatic guarantee against overestimation.
+contour|A level of the search space containing nodes with the same estimated total solution cost.
+weighted|A variant that multiplies the remaining-cost estimate by a factor, usually greater than one, before adding the cost already paid.
+beam|A level-by-level strategy that keeps only a fixed number of the most promising candidates at each level and discards the rest.
+idastar|A depth-first strategy that bounds estimated total cost and raises the bound to the smallest value exceeded in the previous pass.
+rbfs|A recursive strategy that follows the best child up to the cost of the best alternative and backs up a revised estimate on returning.
+sma|A strategy that, when memory fills, discards a worst-ranked leaf and records its estimate at its parent so the branch can be regenerated.
