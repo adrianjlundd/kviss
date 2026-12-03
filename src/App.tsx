@@ -219,6 +219,7 @@ export default function App() {
               <Play size={15} fill="currentColor" />
               {live ? "Fortsett økten" : "Start økten"}
             </button>
+            <Link to="english-flashcards" className="hero-flashcards">English Flashcards <ChevronRight size={16}/></Link>
           </div>
           <StudyStack />
         </section>

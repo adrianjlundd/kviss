@@ -59,3 +59,13 @@
   gap: 7px;
   font-size: 0.9rem;
 }
+.en-install,.review-list{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.en-install p,.review-list ul{padding:0 16px 12px;margin:0;font-size:.9rem}
+.en-install [role=status]{display:flex;align-items:center;gap:6px;color:var(--green)}
+.review-list ul{max-height:220px;overflow:auto;list-style-position:inside}
+.review-list li{padding:5px 0}
+@media(max-width:635px){
+  .en-flip{min-height:clamp(200px,37svh,350px)}
+  .en-flip+.en-actions{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));padding:8px 0;background:var(--background,#f7f8f6)}
+  .en-flip+.en-actions button{flex:1;min-height:48px}
+}

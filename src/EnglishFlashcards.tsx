@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Check, Layers3, Repeat2, RotateCcw } from "lucide-react";
 import { deck, englishById } from "./englishDeck";
 import { topics, shuffle } from "./model";
@@ -64,7 +64,13 @@ export default function EnglishFlashcards() {
   const [state, set] = useState(restore),
     [settings, configure] = useState(false),
     [error, failed] = useState(false);
+  const [offlineReady, setOfflineReady] = useState(false);
   useEffect(() => {
+    let mounted = true;
+    navigator.serviceWorker?.ready.then(() => { if (mounted) setOfflineReady(true); });
+    return () => { mounted = false; };
+  }, []);
+  useLayoutEffect(() => {
     try {
       localStorage.setItem(storage, JSON.stringify(state));
       failed(false);
@@ -86,18 +92,21 @@ export default function EnglishFlashcards() {
   ).length;
   const current =
     working && !done ? englishById.get(run.ids[run.pos]) : undefined;
-  function start(review: boolean) {
-    const ids = (review ? reviewPool : pool).map((c) => c.id);
+  const remaining = pool.filter(c => state.marks[direction][c.id] !== "known");
+  function start(review: boolean, selection = review ? reviewPool : pool, selectedTopic = topic, selectedDirection = direction) {
+    const ids = selection.map((c) => c.id);
     if (!ids.length) return;
     set((s) => ({
       ...s,
+      topic: selectedTopic,
+      direction: selectedDirection,
       run: {
         ids: s.random
           ? shuffle(ids, crypto.getRandomValues(new Uint32Array(1))[0])
           : ids,
         pos: 0,
-        topic,
-        direction,
+        topic: selectedTopic,
+        direction: selectedDirection,
         review,
         revealed: false,
       },
@@ -192,6 +201,7 @@ export default function EnglishFlashcards() {
                 }{" "}
                 marked for review
               </p>
+              {run.ids.some(id => state.marks[run.direction][id] === "review") && <button className="primary" onClick={() => start(true, run.ids.filter(id => state.marks[run.direction][id] === "review").map(id => englishById.get(id)!), run.topic, run.direction)}>Study marked cards</button>}
               <button
                 className="primary"
                 onClick={() => {
@@ -254,6 +264,7 @@ export default function EnglishFlashcards() {
               <button className="primary" onClick={() => start(false)}>
                 Study {pool.length} cards
               </button>
+              {remaining.length > 0 && remaining.length < pool.length && <button className="secondary" onClick={() => start(false, remaining)}>Study remaining ({remaining.length})</button>}
               <button
                 className="secondary"
                 disabled={!reviewPool.length}
@@ -267,6 +278,7 @@ export default function EnglishFlashcards() {
                 </button>
               )}
             </div>
+            {reviewPool.length > 0 && <details className="review-list"><summary>Cards marked for review ({reviewPool.length})</summary><ul>{reviewPool.map(c => <li key={c.id}>{c.term}</li>)}</ul></details>}
           </div>
           <section className="white-box setup">
             <h2>Core mastery</h2>
@@ -277,6 +289,12 @@ export default function EnglishFlashcards() {
           </section>
         </>
       )}
+      <details className="en-install"><summary>Use Kviss on your phone</summary>
+        <p><b>iPhone</b> · In Safari, open Share, then Add to Home Screen. Choose Open as Web App if offered.</p>
+        <p><b>Android</b> · In Chrome, open the menu and choose Install app or Add to Home screen.</p>
+        <p>Your position, review queue and mastery are saved on this device. Clearing site data resets them.</p>
+        {offlineReady && <p role="status"><Check size={16}/> Ready for offline study</p>}
+      </details>
     </section>
   );
 }

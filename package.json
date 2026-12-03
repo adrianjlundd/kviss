@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
-    "build:pages": "tsc --noEmit && vite build --base=/kviss/",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "build:pages": "tsc --noEmit && vite build --base=/kviss/ && node scripts/offline.mjs",
     "preview": "vite preview",
     "check": "tsx scripts/check.ts"
   },

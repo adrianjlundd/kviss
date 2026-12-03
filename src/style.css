@@ -1261,3 +1261,5 @@ details {
   display: inline;
   text-align: center;
 }
+.hero-flashcards{display:inline-flex;align-items:center;gap:3px;color:#e4f8eb;font-weight:650;font-size:.85rem;min-height:44px;margin-left:10px}
+@media(max-width:635px){.hero-flashcards{margin-left:0;display:flex;width:fit-content}}
