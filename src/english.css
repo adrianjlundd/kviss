@@ -69,3 +69,5 @@
   .en-flip+.en-actions{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));padding:8px 0;background:var(--background,#f7f8f6)}
   .en-flip+.en-actions button{flex:1;min-height:48px}
 }
+.en-queue-tools:not(:empty){margin:12px 0}
+.en-queue-tools button:disabled{opacity:.6}

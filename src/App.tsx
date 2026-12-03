@@ -473,8 +473,8 @@ export default function App() {
     "": "Oversikt",
     emner: "Emner",
     register: "Register",
-    feil: "Øv på feil",
-    "english-flashcards": "English Cards",
+    feil: "Feil",
+    "english-flashcards": "English",
   };
   const activeNav = page === "emne" ? "emner" : page;
   const navLinks = nav.map(({ to, label, icon: Icon }) => (
@@ -490,8 +490,8 @@ export default function App() {
       <span className="short-nav">
         {english
           ? to === "english-flashcards"
-            ? "English Cards"
-            : navNames[to]
+            ? "Cards"
+            : to === "feil" ? "Errors" : navNames[to]
           : shortNames[to]}
       </span>
       {to === "feil" && <i>{mistakes.length}</i>}

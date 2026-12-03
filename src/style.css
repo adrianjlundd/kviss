@@ -1021,7 +1021,7 @@ details {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     background: #fcfdfbfa;
     border-top: 1px solid var(--line);
-    padding: 5px 4px max(5px, env(safe-area-inset-bottom));
+    padding: 5px max(16px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     backdrop-filter: blur(10px);
   }
   .bottom-nav .nav-item {
@@ -1036,7 +1036,7 @@ details {
     display: none;
   }
   .shell {
-    padding-bottom: 65px;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(65px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
   }
   main {
     padding-top: 24px;

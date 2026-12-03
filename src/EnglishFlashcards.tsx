@@ -22,6 +22,7 @@ type Run = {
 type State = {
   marks: Record<Direction, Ratings>;
   run: Run | null;
+  pausedDeck?: Run | null;
   topic: string;
   direction: Direction;
   random: boolean;
@@ -39,16 +40,14 @@ function restore(): State {
       state.marks.name &&
       Object.hasOwn(directions, state.direction)
     ) {
-      if (
-        state.run &&
-        (!state.run.ids?.length ||
-          !state.run.ids.every((id: string) => englishById.has(id)) ||
-          !Object.hasOwn(directions, state.run.direction) ||
-          !Number.isInteger(state.run.pos) ||
-          state.run.pos < 0 ||
-          state.run.pos > state.run.ids.length)
-      )
-        state.run = null;
+      for (const field of ["run", "pausedDeck"] as const) {
+        const run = state[field];
+        if (run && (!Array.isArray(run.ids) || !run.ids.length ||
+          !run.ids.every((id: string) => englishById.has(id)) ||
+          !Object.hasOwn(directions, run.direction) ||
+          !Number.isInteger(run.pos) || run.pos < 0 || run.pos > run.ids.length))
+          state[field] = null;
+      }
       return state;
     }
   } catch {}
@@ -93,6 +92,16 @@ export default function EnglishFlashcards() {
   const current =
     working && !done ? englishById.get(run.ids[run.pos]) : undefined;
   const remaining = pool.filter(c => state.marks[direction][c.id] !== "known");
+  const markedInDeck = run ? deck.filter(c =>
+    (run.topic === "all" ? c.topic !== "extra" : c.topic === run.topic) &&
+    state.marks[run.direction][c.id] === "review"
+  ) : [];
+  function resumeDeck() {
+    const paused = state.pausedDeck;
+    if (!paused) return;
+    set(s => ({ ...s, run: paused, topic: paused.topic, direction: paused.direction, pausedDeck: null }));
+    configure(false);
+  }
   function start(review: boolean, selection = review ? reviewPool : pool, selectedTopic = topic, selectedDirection = direction) {
     const ids = selection.map((c) => c.id);
     if (!ids.length) return;
@@ -100,6 +109,7 @@ export default function EnglishFlashcards() {
       ...s,
       topic: selectedTopic,
       direction: selectedDirection,
+      pausedDeck: review ? (s.run && !s.run.review && s.run.pos < s.run.ids.length ? s.run : s.pausedDeck) : null,
       run: {
         ids: s.random
           ? shuffle(ids, crypto.getRandomValues(new Uint32Array(1))[0])
@@ -140,6 +150,10 @@ export default function EnglishFlashcards() {
             {topicName(run.topic)} · {directions[run.direction]}
             {run.review ? " · Review queue" : ""}
           </p>
+          <div className="en-queue-tools">
+            {run.review && state.pausedDeck && <button className="secondary" onClick={resumeDeck}>Back to deck · Card {state.pausedDeck.pos + 1}</button>}
+            {!run.review && current && <button className="secondary" disabled={!markedInDeck.length} onClick={() => start(true, markedInDeck, run.topic, run.direction)}><RotateCcw size={16}/> Review queue ({markedInDeck.length})</button>}
+          </div>
           {current ? (
             <>
               <div className="section-head en-status">
