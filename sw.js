@@ -1,6 +1,6 @@
 const prefix = "kviss-pwa:" + self.registration.scope + ":";
-const cacheName = prefix + "f1ec7fbe2dbde144";
-const urls = ["app.webmanifest","assets/EnglishFlashcards-CV-MAU0n.js","assets/EnglishFlashcards-CdDGaI-P.css","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-BPrn12fL.css","assets/index-Cl5-Fd0V.js","icon-192.png","icon-512.png","index.html","kviss.svg"].map(file => new URL(file, self.registration.scope).href);
+const cacheName = prefix + "2ffd54b09fa05d48";
+const urls = ["app.webmanifest","assets/EnglishFlashcards-6QB95gmo.css","assets/EnglishFlashcards-CaWbm7aG.js","assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-B98mt7jr.css","assets/index-CseB9Asr.js","icon-192.png","icon-512.png","index.html","kviss.svg"].map(file => new URL(file, self.registration.scope).href);
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
     cache.addAll(urls.map(url => new Request(url, {cache: "reload"})))
