@@ -16,7 +16,7 @@ temperature|The positive control parameter that makes a given loss of quality ea
 acceptance|For a proposed move in score maximisation, the chance of taking it is min(1, exp(Δ/T)), where Δ is new score minus old score and T is positive.
 local-beam|A method that pools all neighbours of the current group of k candidates and keeps the k best overall for the next iteration.
 stochastic-beam|A method that samples the next group from the pooled successors of several current states, giving better successors greater chances of surviving.
-ga|A search method that creates new generations by choosing fitter parents and combining and occasionally altering their encoded solutions.
+ga|Selection — Choose parents using fitness; Crossover — Combine parts of their encodings; Mutation — Randomly alter some offspring; Replacement — Form the next population and repeat.
 population|The collection of candidate individuals maintained together in an evolutionary search.
 fitness|A numerical assessment of an individual's suitability that can influence its chance of contributing offspring.
 selection|The process that chooses which individuals in the current generation will contribute genetic material to the next.

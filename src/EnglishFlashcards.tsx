@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Check, Layers3, Repeat2, RotateCcw } from "lucide-react";
-import { deck, englishById } from "./englishDeck";
+import { Check, Layers3, RotateCcw } from "lucide-react";
+import { deck, englishById, essentials, studyPool } from "./englishDeck";
 import { topics, shuffle } from "./model";
+import { CardPlayer } from "./CardPlayer";
 import { Counter } from "./ui";
 import "./english.css";
 import {EnglishPractice, type StudyMode} from "./EnglishPractice";
@@ -31,7 +32,7 @@ type State = {
 const storage = "kviss.english.h26.v1";
 const coreCount = deck.filter((c) => c.topic !== "extra").length;
 const topicName = (id: string) =>
-  topics.find((t) => t.id === id)?.english ??
+  id==="essentials" ? "Course essentials" : topics.find((t) => t.id === id)?.english ??
   (id === "extra" ? "Optional supplement · Chapter 25" : "All core topics");
 function restore(): State {
   try {
@@ -54,8 +55,8 @@ function restore(): State {
   } catch {}
   return {
     marks: { meaning: {}, name: {} },
-    run: null,
-    topic: "all",
+    run: {ids:essentials.map(c=>c.id), pos:0, revealed:false, direction:"meaning", topic:"essentials", review:false},
+    topic: "essentials",
     direction: "meaning",
     random: false,
   };
@@ -81,9 +82,7 @@ export default function EnglishFlashcards({mode}:{mode:StudyMode}) {
   const { run, direction, topic } = state,
     working = run && !settings,
     done = working && run.pos === run.ids.length;
-  const pool = deck.filter((c) =>
-    topic === "all" ? c.topic !== "extra" : c.topic === topic,
-  );
+  const pool = studyPool(topic);
   const reviewPool = pool.filter(
     (c) => state.marks[direction][c.id] === "review",
   );
@@ -93,10 +92,10 @@ export default function EnglishFlashcards({mode}:{mode:StudyMode}) {
   const current =
     working && !done ? englishById.get(run.ids[run.pos]) : undefined;
   const remaining = pool.filter(c => state.marks[direction][c.id] !== "known");
-  const markedInDeck = run ? deck.filter(c =>
-    (run.topic === "all" ? c.topic !== "extra" : c.topic === run.topic) &&
-    state.marks[run.direction][c.id] === "review"
-  ) : [];
+  const markedInDeck = run ? studyPool(run.topic).filter(c=>state.marks[run.direction][c.id]==="review") : [];
+  function move(delta:number) {
+    set(s=>s.run?{...s,run:{...s.run,pos:Math.max(0,Math.min(s.run.ids.length,s.run.pos+delta)),revealed:false}}:s);
+  }
   function resumeDeck() {
     const paused = state.pausedDeck;
     if (!paused) return;
@@ -162,38 +161,16 @@ export default function EnglishFlashcards({mode}:{mode:StudyMode}) {
             <>
               <div className="section-head en-status">
                 <strong>
-                  Card {run.pos + 1} of {run.ids.length}
+                  {topicName(current.topic)}
                 </strong>
                 <button className="secondary" onClick={() => configure(true)}>
                   Deck settings
                 </button>
               </div>
               <Counter english n={run.pos} total={run.ids.length} />
-              <button
-                className="en-flip"
-                aria-label={run.revealed ? "Show front" : "Reveal answer"}
-                onClick={() =>
-                  set((s) => ({
-                    ...s,
-                    run: s.run && { ...s.run, revealed: !s.run.revealed },
-                  }))
-                }
-              >
-                <small>
-                  {(run.direction === "meaning") !== run.revealed
-                    ? "TERM"
-                    : "EXPLANATION"}
-                </small>
-                <strong>
-                  {(run.direction === "meaning") !== run.revealed
-                    ? current.term
-                    : current.explanation}
-                </strong>
-                <span>
-                  <Repeat2 size={17} />
-                  {run.revealed ? "Show front" : "Tap to reveal"}
-                </span>
-              </button>
+              <CardPlayer term={current.term} explanation={current.explanation} termSide={(run.direction==="meaning")!==run.revealed}
+                revealed={run.revealed} index={run.pos} total={run.ids.length} move={move}
+                flip={()=>set(s=>s.run?{...s,run:{...s.run,revealed:!s.run.revealed}}:s)}/>
               {run.revealed && (
                 <div className="en-actions">
                   <button className="secondary" onClick={() => mark("review")}>
@@ -209,7 +186,7 @@ export default function EnglishFlashcards({mode}:{mode:StudyMode}) {
             </>
           ) : (
             <article className="white-box">
-              <h2>Deck complete</h2>
+              <h2>Deck complete</h2><button className="secondary" onClick={()=>move(-1)}>Previous card</button>
               <p>
                 {run.ids.length} cards studied ·{" "}
                 {
@@ -248,7 +225,7 @@ export default function EnglishFlashcards({mode}:{mode:StudyMode}) {
               value={topic}
               onChange={(e) => set({ ...state, topic: e.target.value })}
             >
-              <option value="all">All core topics</option>
+              <option value="essentials">Course essentials · {essentials.length} cards</option><option value="all">Full syllabus · {coreCount} cards</option>
               {topics.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.english}

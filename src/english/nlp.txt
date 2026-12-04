@@ -26,7 +26,7 @@ hmm|A probabilistic sequence model has an unobserved state at each step, first-o
 hidden-state|The unobserved variable at one step in a sequence model, such as the grammatical category underlying an observed word.
 transition|The probability of the next latent category given the previous latent category.
 emission|The probability of an observed word given its current latent category.
-viterbi|Keep the best path score ending in each state, multiply by transition and observation terms, and recover the best sequence using backpointers.
+viterbi|Initialize — Weight each starting state by the first observation; Recur — For each state, keep the best incoming path score times the emission probability and record its predecessor; Trace back — Follow predecessors from the highest-scoring final state.
 generative|A tagger defines a joint distribution over words and tags, describing both how tags follow each other and how they produce observations.
 discriminative|A tagger predicts labels directly from observed features without having to assign probabilities to the production of the entire text.
 terminal|A symbol that appears in the generated string and is never expanded by a grammar rule.

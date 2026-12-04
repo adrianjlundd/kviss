@@ -83,3 +83,29 @@
 .en-pairs [aria-pressed=true]{background:#def4e4;border-color:#558963}
 .en-pairs [aria-pressed]:disabled{opacity:.5}
 @media(max-width:635px){.en-modes{width:100%}.en-modes a{flex:1;padding:7px 4px}.en-pairs{gap:7px}.en-pairs .option{padding:9px;font-size:.92rem}}
+
+/* A centred card stage keeps the study surface stable on either side. */
+.english-section{--study-ink:#202844;--study-accent:#4854c4;--study-line:#dce0f0;color:var(--study-ink);max-width:960px}
+.english-section .en-modes{border-radius:14px;background:#e9ebf6}
+.english-section .en-modes a[aria-current=page]{color:#343d9d}
+.english-section .en-status{margin:12px 0 7px;font-size:.88rem}
+.english-section .en-queue-tools:not(:empty){margin:7px 0}
+.english-section .track i{background:var(--study-accent)}
+.card-player .en-flip{background:#fff;border:1px solid var(--study-line);border-bottom:4px solid #cdd1ee;border-radius:20px;min-height:clamp(295px,43svh,470px);padding:22px clamp(16px,4vw,46px);box-shadow:0 5px 20px #29365e0c;color:var(--study-ink);touch-action:pan-y;gap:18px}
+.card-player .en-flip>small{align-self:flex-start;color:#616a87}
+.card-player .en-flip .card-face{display:block;font-size:clamp(1.12rem,2.2vw,1.5rem);line-height:1.45;max-width:650px;font-weight:510;animation:card-in .18s ease-out}
+.card-player .en-flip .term-face{font-size:clamp(1.55rem,3vw,2.6rem);font-weight:650;letter-spacing:-.035em}
+.card-player .en-flip .phase{display:grid;grid-template-columns:25px 1fr;align-items:start;gap:9px;text-align:left;margin:8px 0}
+.card-player .phase>b{font-size:.8rem;line-height:25px;text-align:center;color:#404ca9;background:#eef0ff;border-radius:50%}
+.card-player .en-flip .phase span,.card-player .en-flip .phase strong{display:block;font-size:1rem}
+.card-player .en-flip .flip-hint{color:#626b88}
+.player-controls,.card-pager{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.player-controls{margin:12px 0;min-height:44px}
+.player-controls button{display:grid;place-items:center;border:1px solid var(--study-line);background:white;border-radius:50%;width:44px;height:44px}
+.player-controls button[aria-pressed=true]{background:#e6eaff}
+.player-controls button:disabled{opacity:.4}
+.player-controls svg{width:19px}
+.card-pager b{font-size:.95rem;min-width:65px;text-align:center;font-variant-numeric:tabular-nums}
+@keyframes card-in{from{opacity:.5;transform:rotateX(8deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card-player .en-flip .card-face{animation:none}}
+@media(max-width:635px){.english-section h1{font-size:1.95rem}.english-section .en-modes{margin:10px 0}.card-player+.en-actions{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));padding:7px 0;background:#f7f8f6}.card-player+.en-actions button{flex:1;min-height:46px}}

@@ -21,7 +21,7 @@ support|A value in a neighbouring domain that can be paired with a particular ca
 arc|An ordered pair of variables indicating which domain must be checked for compatible values in the other.
 propagation|The repeated use of requirements and domain reductions to rule out additional values elsewhere in the problem.
 revise|An operation on an ordered pair that removes each value of the first variable for which the second has no compatible value.
-ac3|A queue-based algorithm that checks directed pairs and, after shrinking a domain, schedules incoming pairs from its other neighbours for rechecking.
+ac3|Queue — Start with the directed arcs; Revise — Remove source values without support at the other end; Propagate — If the source shrinks, requeue incoming arcs from its other neighbours; Stop — An empty domain means failure. An empty queue means every arc is consistent.
 empty-domain|The failure condition in which a variable has no possible value left, proving that the current branch cannot yield a solution.
 backtracking|A depth-first procedure that assigns a variable, tries compatible values, and undoes choices when a branch cannot be completed.
 inference|Deriving necessary consequences of current choices and restrictions, such as deleting impossible values before making the next decision.

@@ -22,7 +22,7 @@ expected-utility|Multiply each possible outcome’s payoff by its probability, t
 expectimax|Use the largest continuation value for the decision maker’s own moves and a probability-weighted average for random outcomes or a modeled random opponent.
 expectiminimax|Back up a tree with three kinds of node: the maximizing player, the minimizing opponent and probability-weighted random outcomes.
 affine|Replacing every payoff u by a·u+b with the same a greater than zero preserves preference rankings between lotteries.
-mcts|Grow a partial tree by repeated descents, adding positions, sampling outcomes and updating the visited path. A common final rule chooses the most visited root child.
+mcts|Selection — Follow the tree policy to a node with an untried move; Expansion — Add a child for that move; Simulation — Play out from the child using a rollout policy; Backpropagation — Update visits and returns along the sampled path.
 selection|Descend through the existing part of a sampled game tree using a tree policy until reaching a position where the iteration can add a child or finish.
 expansion|Add a previously unrepresented child for an untried legal move at the chosen position.
 rollout|Estimate the outcome from a leaf by playing moves according to a default policy until reaching an outcome or a specified stopping point.

@@ -1,6 +1,6 @@
 import {useLayoutEffect,useState} from "react";
 import {ArrowLeft} from "lucide-react";
-import {deck,englishById} from "./englishDeck";
+import {studyPool as pool,englishById} from "./englishDeck";
 import {topics,shuffle} from "./model";
 
 export type StudyMode = "cards"|"choice"|"match";
@@ -10,7 +10,7 @@ type Round = {
   answer:string|null; selected:string|null; matched:string[]; missed:string[];
 };
 const card=(id:string)=>englishById.get(id)!;
-const pool=(topic:string)=>deck.filter(c=>topic==="all"?c.topic!=="extra":c.topic===topic);
+
 function restore(key:string):Round|null{
   try{
     const r=JSON.parse(localStorage.getItem(key)??"null") as Round|null;
@@ -58,7 +58,7 @@ export function EnglishPractice({mode,initialTopic,initialDirection,onMiss}:{
     }
     return shuffle(ids,r.seed+137*r.pos+71);
   }
-  const topicLabel=(t:string)=>topics.find(x=>x.id===t)?.english??(t==="extra"?"Optional supplement · Chapter 25":"All core topics");
+  const topicLabel=(t:string)=>t==="essentials"?"Course essentials":topics.find(x=>x.id===t)?.english??(t==="extra"?"Optional supplement · Chapter 25":"All core topics");
   return <section className="en-practice">
     <a href="#/english-flashcards" className="back"><ArrowLeft size={16}/>Back to flashcards</a>
     {error&&<p role="alert">This browser could not save this round.</p>}
@@ -66,7 +66,7 @@ export function EnglishPractice({mode,initialTopic,initialDirection,onMiss}:{
       <h2>{choice?"Multiple choice":"Match pairs"}</h2>
       <p>{choice?"Choose the matching term or explanation. Play up to ten questions per round.":"Select a term, then tap its explanation. Match every pair to finish."}</p>
       <label htmlFor="practice-topic">Topic</label><select id="practice-topic" value={topic} onChange={e=>setTopic(e.target.value)}>
-        {["all",...topics.map(t=>t.id),"extra"].map(t=><option key={t} value={t}>{topicLabel(t)}</option>)}
+        {["essentials","all",...topics.map(t=>t.id),"extra"].map(t=><option key={t} value={t}>{topicLabel(t)}</option>)}
       </select>
       {choice&&<><label htmlFor="practice-direction">Study direction</label><select id="practice-direction" value={direction} onChange={e=>setDirection(e.target.value as Direction)}><option value="meaning">Term → Explanation</option><option value="name">Explanation → Term</option></select></>}
       <div className="en-actions"><button className="primary" onClick={start}>Start round</button>{round&&!done&&<button className="secondary" onClick={()=>setSetup(false)}>Resume round</button>}</div>
